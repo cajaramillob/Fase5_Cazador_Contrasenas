@@ -349,123 +349,198 @@ def solicitar_longitud():
             print("Inténtalo nuevamente.")
 
 
-print("\nPRUEBA DE SOLICITUD DE LONGITUD")
+def ejecutar_pruebas():
+    """Ejecuta las pruebas temporales del proyecto."""
 
-longitud_prueba = solicitar_longitud()
+    print("\nPRUEBA DE SOLICITUD DE LONGITUD")
 
-print("Longitud aceptada:", longitud_prueba)
+    longitud_prueba = solicitar_longitud()
 
-# ============================================================
-# PRUEBA TEMPORAL DE LOS CUATRO COFRES
-# ============================================================
+    print("Longitud aceptada:", longitud_prueba)
 
-cofres = [CofreComun(), CofreRaro(), CofreLegendario(), CofreMaldito()]
+    # ============================================================
+    # PRUEBA TEMPORAL DE LOS CUATRO COFRES
+    # ============================================================
 
-print("\nPRUEBA DE LOS COFRES")
+    cofres = [CofreComun(), CofreRaro(), CofreLegendario(), CofreMaldito()]
 
-for cofre in cofres:
+    print("\nPRUEBA DE LOS COFRES")
+
+    for cofre in cofres:
+        print(
+            "Cofre:",
+            cofre.nombre,
+            "| Recompensa:",
+            str(cofre.obtener_recompensa()) + " puntos",
+        )
+
+    # ============================================================
+    # PRUEBA TEMPORAL DEL COFRE COMUN
+    # ============================================================
+    cofre = CofreComun()
+
+    print("\nPRUEBA DEL COFRE COMUN")
+    print("Nombre:", cofre.nombre)
+    print("Recompensa:", cofre.obtener_recompensa())
+    # ============================================================
+    # PRUEBA TEMPORAL DE LA CLASE CONTRASENA
+    # ============================================================
+
+    try:
+
+        # Crear un objeto con longitud de 8 caracteres.
+        prueba = Contrasena(8)
+
+        # Generar una contraseña.
+        resultado = prueba.generar()
+
+        print("\nCONTRASEÑA GENERADA:")
+        print(resultado)
+
+        # Intentar validar la contraseña.
+        if prueba.validar():
+            print("Resultado: CONTRASEÑA VÁLIDA.")
+
+    except ContrasenaInvalidaError as error:
+
+        print("Resultado: CONTRASEÑA INVÁLIDA.")
+        print("Motivo:", error)
+
+    except ErrorJuego as error:
+
+        print("Error:", error)
+    # ============================================================
+    # PRUEBA TEMPORAL DE LA CLASE JUEGOCAZADOR
+    # ============================================================
+
+    juego = JuegoCazador()
+
+    print("\nPRUEBA DE PUNTUACIÓN")
+
+    print("Puntuación inicial:", juego.puntos, "puntos")
+
+    # Aplicar la recompensa del cofre maldito.
+    cofre = CofreMaldito()
+    resultado = juego.actualizar_puntuacion(cofre)
+
+    print("Después del cofre maldito:", resultado, "puntos")
+
+    # Aplicar la recompensa del cofre legendario.
+    cofre = CofreLegendario()
+    resultado = juego.actualizar_puntuacion(cofre)
+
+    print("Después del cofre legendario:", resultado, "puntos")
+
+    # ============================================================
+    # PRUEBA DE SELECCIÓN ALEATORIA DE COFRES
+    # ============================================================
+
+    juego = JuegoCazador()
+
+    print("\nPRUEBA DE SELECCIÓN DE COFRES")
+
+    # Simular una contraseña válida.
+    cofre = juego.seleccionar_cofre(True)
     print(
-        "Cofre:",
+        "Contraseña válida:",
         cofre.nombre,
         "| Recompensa:",
-        str(cofre.obtener_recompensa()) + " puntos",
+        cofre.obtener_recompensa(),
+        "puntos",
     )
 
-# ============================================================
-# PRUEBA TEMPORAL DEL COFRE COMUN
-# ============================================================
-cofre = CofreComun()
+    # Simular una contraseña inválida.
+    cofre = juego.seleccionar_cofre(False)
+    print(
+        "Contraseña inválida:",
+        cofre.nombre,
+        "| Recompensa:",
+        cofre.obtener_recompensa(),
+        "puntos",
+    )
 
-print("\nPRUEBA DEL COFRE COMUN")
-print("Nombre:", cofre.nombre)
-print("Recompensa:", cofre.obtener_recompensa())
-# ============================================================
-# PRUEBA TEMPORAL DE LA CLASE CONTRASENA
-# ============================================================
+    # ==========================================
+    # PRUEBA DE UNA RONDA INTEGRADA
+    # ==========================================
 
-try:
+    print("\nPRUEBA DE UNA RONDA INTEGRADA")
 
-    # Crear un objeto con longitud de 8 caracteres.
-    prueba = Contrasena(8)
+    # Crear una instancia del juego.
+    juego = JuegoCazador()
 
-    # Generar una contraseña.
-    resultado = prueba.generar()
-
-    print("\nCONTRASEÑA GENERADA:")
-    print(resultado)
-
-    # Intentar validar la contraseña.
-    if prueba.validar():
-        print("Resultado: CONTRASEÑA VÁLIDA.")
-
-except ContrasenaInvalidaError as error:
-
-    print("Resultado: CONTRASEÑA INVÁLIDA.")
-    print("Motivo:", error)
-
-except ErrorJuego as error:
-
-    print("Error:", error)
-# ============================================================
-# PRUEBA TEMPORAL DE LA CLASE JUEGOCAZADOR
-# ============================================================
-
-juego = JuegoCazador()
-
-print("\nPRUEBA DE PUNTUACIÓN")
-
-print("Puntuación inicial:", juego.puntos, "puntos")
-
-# Aplicar la recompensa del cofre maldito.
-cofre = CofreMaldito()
-resultado = juego.actualizar_puntuacion(cofre)
-
-print("Después del cofre maldito:", resultado, "puntos")
-
-# Aplicar la recompensa del cofre legendario.
-cofre = CofreLegendario()
-resultado = juego.actualizar_puntuacion(cofre)
-
-print("Después del cofre legendario:", resultado, "puntos")
+    # Ejecutar una ronda con una contraseña de 8 caracteres.
+    juego.jugar_ronda(8)
 
 
 # ============================================================
-# PRUEBA DE SELECCIÓN ALEATORIA DE COFRES
+# FUNCION PRINCIPAL DEL JUEGO
 # ============================================================
 
-juego = JuegoCazador()
 
-print("\nPRUEBA DE SELECCIÓN DE COFRES")
+def iniciar_juego():
+    """Controla el inicio y desarrollo de la partida."""
 
-# Simular una contraseña válida.
-cofre = juego.seleccionar_cofre(True)
-print(
-    "Contraseña válida:",
-    cofre.nombre,
-    "| Recompensa:",
-    cofre.obtener_recompensa(),
-    "puntos",
-)
+    # Crear el objeto que administrará la partida.
+    juego = JuegoCazador()
 
-# Simular una contraseña inválida.
-cofre = juego.seleccionar_cofre(False)
-print(
-    "Contraseña inválida:",
-    cofre.nombre,
-    "| Recompensa:",
-    cofre.obtener_recompensa(),
-    "puntos",
-)
+    # Mostrar bienvenida e instrucciones.
+    print("\n" + "=" * 50)
+    print("       BIENVENIDO A CAZADOR DE CONTRASEÑAS")
+    print("=" * 50)
+
+    print("\nTu objetivo es generar contraseñas válidas")
+    print("para conseguir recompensas en los cofres.")
+
+    print("\nRECOMPENSAS:")
+    print("Cofre común:       +10 puntos")
+    print("Cofre raro:        +25 puntos")
+    print("Cofre legendario:  +50 puntos")
+    print("Cofre maldito:     -20 puntos")
+
+    print("\nREGLAS:")
+    print("- La contraseña debe tener mínimo 8 caracteres.")
+    print("- Debe contener mayúsculas, minúsculas y números.")
+    print("- Debe contener al menos un carácter especial.")
+    print("- No puede tener caracteres repetidos.")
+
+    # Solicitar la longitud una sola vez.
+    longitud = solicitar_longitud()
+
+    print("\n¡Comienza la aventura!")
+
+    # Mantener activa la partida.
+    while True:
+
+        # Ejecutar una ronda.
+        juego.jugar_ronda(longitud)
+
+        # Preguntar si desea continuar.
+        while True:
+            respuesta = input("\n¿Deseas jugar otra ronda? (S/N): ").strip().lower()
+
+            if respuesta in ("s", "si", "sí"):
+                print("\n¡Vamos por otro cofre, cazador!")
+                break
+
+            elif respuesta in ("n", "no"):
+                print("\n" + "=" * 50)
+                print("             FIN DE LA PARTIDA")
+                print("=" * 50)
+                print(
+                    "Puntuación final:",
+                    juego.puntos,
+                    "puntos",
+                )
+                print("\n¡Gracias por jugar!")
+                return
+
+            else:
+                print("Respuesta incorrecta. Escribe S o N.")
 
 
-# ==========================================
-# PRUEBA DE UNA RONDA INTEGRADA
-# ==========================================
+# ============================================================
+# EJECUCION DEL PROGRAMA
+# ============================================================
 
-print("\nPRUEBA DE UNA RONDA INTEGRADA")
-
-# Crear una instancia del juego.
-juego = JuegoCazador()
-
-# Ejecutar una ronda con una contraseña de 8 caracteres.
-juego.jugar_ronda(8)
+if __name__ == "__main__":
+    iniciar_juego()
